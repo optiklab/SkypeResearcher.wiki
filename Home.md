@@ -1,10 +1,10 @@
 Welcome to the SkypeResearcher wiki!
 
-Оказывается Skype использует простые *.db файлы для хранения данных! Для меня это стало откровением, хотя я даже никогда об этом и не задумывался, но где-то когда-то читал про то какой Skype безопасный, использует HTTPS, разные ip-адреса, да и код внутри сильно запутан.
+I found that  Skype uses simple *.db files for data storage! For me it became revelation because many years ago I've read about pretty good security level of Skype safety: it used HTTPS, tricky ip-addresses and a code is strongly obfuscated inside.
 
-Однако, я использовал открытую библиотеку SQLite для доступа ко всем таблицам его маленькой базы. Мне кажется (я могу конечно же ошибаться, это обсуждаемо) плохим стиль хранения сообщений пользователя в открытом виде. Храните открыто идентификаторы, guids, список контактов... но Messages хотя бы как-то скрывайте. Ладно, это всё вода и не очень интересно. Давайте посмотрим внутрь... Заходим в папочку UserData и видим "сырые" db-шники:
+However, I successfully connected to Skype database with SQLite library and get access to all tables and data on my local PC. It seems to me a bad style of storage of messages of the user in open form. Your identifiers, guids, the list of contacts and text can be stolen and easily read. Let's come into the folder of UserData and find db-file:
 ![1](https://googledrive.com/host/0B4Q3U97fHTqINzFfajF6U21tQTQ/img/skype1.jpg)
 
-По сути, в папке Skype создаются отдельные папочки для каждого аккаунта, поэтому по ним вполне можно узнать список аккаунтов, когда-либо запущенных на этом компьютере.
+In fact, in the Skype folder separate folders for each account therefore according to them it is quite possible to learn the list of the accounts ever started on this computer are created.
 
-Ничего сложного нет, просто выполняем подключение к файлу БД самого большого размера (ведь он наверное и хранит больше всего информации). Читать [далее](https://googledrive.com/host/0B4Q3U97fHTqINzFfajF6U21tQTQ/skype-database.html)
+Simply create connection to the DB file of the biggest size (after all it probably also stores most of all information) and you will find many interesting things. Try yourself with my code on github.
